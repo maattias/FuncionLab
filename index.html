@@ -12,7 +12,7 @@
       <button type="reset" class="b sec">Limpiar</button>
       <div class="extra"><button type="button" id="azar" class="b sec">🎲 Generar al azar</button><button type="button" id="ayuda-btn" class="b linea">❓ ¿Necesitas ayuda?</button></div>
     </form>
-    <pre id="salida">Aquí verás dominio, recorrido, intersecciones y el paso a paso.</pre>
+    <div id="salida">Aquí verás dominio, recorrido, intersecciones y el paso a paso.</div>
   </section>
   <section class="card"><div class="controles"><span>Arrastra para moverte · rueda para acercar</span><button id="mas" class="b sec" aria-label="Acercar">＋</button><button id="menos" class="b sec" aria-label="Alejar">−</button><button id="centro" class="b sec">Centrar</button></div><div class="area"><canvas id="grafico"></canvas></div><div id="leyenda"></div></section>
 </main>
@@ -30,6 +30,7 @@
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script src="js/python.js"></script>
 <script src="js/grafico.js"></script>
+<script src="js/resultados.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -19,10 +19,8 @@ $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const r = JSON.parse(analizar($("funcion").value, $("valor").value));
   const salida = $("salida");
-  salida.textContent = r.error ?? r.texto;
-  salida.classList.remove("nuevo");
-  void salida.offsetWidth;
-  salida.classList.add("nuevo");
+  if (r.error) salida.textContent = r.error;
+  else mostrarResultados(r.texto);
   dibujar(r.curva, r.marcas);
   document.querySelector("main").classList.toggle("amplio", !r.error);
 });

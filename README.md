@@ -14,6 +14,7 @@ Ejemplos: `(x-1)/(x+2)`, `sqrt(x+1)`, `x**2 - 4`. Para potencias sirve `^` o `**
     css/estilo.css   Estilos y animaciones
     js/app.js        Carga Python y maneja el formulario
     js/grafico.js    Gráfico en canvas
+    js/resultados.js Tarjetas con el paso a paso
     py/analisis.py   Lógica matemática con SymPy
     js/python.js     Copia de analisis.py que usa la página (actualizar si se edita)
 

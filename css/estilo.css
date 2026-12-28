@@ -26,3 +26,12 @@ main>section:last-of-type{display:flex;flex-direction:column}
 .area{position:relative;flex:1;min-height:max(460px,calc(100vh - 230px))}.area canvas{position:absolute;inset:0;width:100%;height:100%}
 #leyenda{margin-top:10px;min-height:20px}
 @media(max-width:780px){.area{flex:none;height:340px;min-height:0}}
+/* Resultados en tarjetas */
+#salida{margin-top:18px;color:#9aa5c8}
+#salida article{margin-bottom:12px;padding:14px 16px;border-radius:16px;background:#0d1022;border-left:4px solid var(--c);color:#e8ecfa;animation:entra .45s both;transition:transform .2s,box-shadow .2s}
+#salida article:hover{transform:translateX(4px);box-shadow:0 8px 24px #0006}
+@keyframes entra{from{opacity:0;transform:translateX(-24px)}}
+#salida h3{margin:0 0 8px;font-size:15px;color:var(--c)}#salida p{margin:6px 0;font-size:13.5px;overflow-wrap:anywhere}
+#salida p[data-n]{position:relative;padding-left:30px}#salida p[data-n]::before{content:attr(data-n);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#ffffff14;color:var(--c);font-size:11px;font-weight:700;display:grid;place-items:center}
+#salida p.destacado{padding:8px 12px;border-radius:10px;background:#ffffff0f;font-weight:600;font-family:Consolas,monospace}
+#salida p.destacado[data-n]{padding-left:36px}#salida p.destacado[data-n]::before{left:8px;top:8px}
