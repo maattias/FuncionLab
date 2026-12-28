@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Función Lab — Analizador de funciones</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body>
+<header><h1>ƒ Función<span>Lab</span></h1><p>Analizador de funciones</p></header>
+<main>
+  <section class="card">
+    <form id="form">
+      <label>Función f(x)<input id="funcion" placeholder="Ej.: (x-1)/(x+2)  |  sqrt(x+1)  |  Abs(x)" autocomplete="off" required></label>
+      <label>Valor de x (opcional)<input id="valor" placeholder="Ej.: 2  |  -0.5  |  3/5" autocomplete="off"></label>
+      <button id="analizar" class="b" disabled>Cargando motor matemático…</button>
+      <button type="reset" class="b sec">Limpiar</button>
+      <div class="extra"><button type="button" id="azar" class="b sec">🎲 Generar al azar</button><button type="button" id="ayuda-btn" class="b linea">❓ ¿Necesitas ayuda?</button></div>
+    </form>
+    <pre id="salida">Aquí verás dominio, recorrido, intersecciones y el paso a paso.</pre>
+  </section>
+  <section class="card"><div class="controles"><span>Arrastra para moverte · rueda para acercar</span><button id="mas" class="b sec" aria-label="Acercar">＋</button><button id="menos" class="b sec" aria-label="Alejar">−</button><button id="centro" class="b sec">Centrar</button></div><div class="area"><canvas id="grafico"></canvas></div><div id="leyenda"></div></section>
+</main>
+<dialog id="ayuda">
+  <h2>¿Cómo usar Función Lab?</h2>
+  <ol>
+    <li><b>Escribe la función</b> usando la variable x. Ejemplo: <code>(x-1)/(x+2)</code></li>
+    <li><b>Usa esta sintaxis:</b> multiplicar <code>2*x</code>, potencia <code>x^2</code>, raíz <code>sqrt(x)</code>, valor absoluto <code>Abs(x)</code></li>
+    <li><b>Valor de x (opcional):</b> un número o fracción, como <code>2</code>, <code>-0.5</code> o <code>3/5</code></li>
+    <li><b>Presiona «Analizar y graficar»</b> para ver dominio, recorrido, intersecciones y el gráfico.</li>
+    <li><b>¿Sin ideas?</b> Usa «Generar al azar». «Limpiar» borra todo.</li>
+  </ol>
+  <form method="dialog"><button class="b">Entendido</button></form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="js/python.js"></script>
+<script src="js/grafico.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
