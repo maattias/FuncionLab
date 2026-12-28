@@ -3,14 +3,25 @@ const COLORES = { "Intersección X": "#ffb86b", "Intersección Y": "#6ee7a8", "P
 const lienzo = document.getElementById("grafico");
 let datos = { curva: [], marcas: [] }, vista, progreso = 1, cuadro;
 
+// Encuadra los puntos destacados según el tamaño visible (ventana y zoom del navegador)
+let manual = false;
 function centrar() {
-  const ys = datos.curva.filter((p) => Math.abs(p[0]) <= 10 && p[1] !== null && Math.abs(p[1]) <= 50)
-    .map((p) => p[1]).concat(datos.marcas.map((m) => m[1]));
-  vista = { cx: 0, cy: 0, x: 10, y: Math.min(50, Math.max(5, ...ys.map(Math.abs))) };
+  manual = false;
+  const w = lienzo.clientWidth || 600, h = lienzo.clientHeight || 460;
+  const arriba = lienzo.getBoundingClientRect().top + window.scrollY;
+  const visible = Math.min(h, Math.max(260, window.innerHeight - arriba));
+  const puntos = datos.marcas.length ? datos.marcas : [[-8, -4], [8, 4]];
+  const rango = (i) => { const v = puntos.map((p) => p[i]); return [(Math.min(...v) + Math.max(...v)) / 2, Math.max((Math.max(...v) - Math.min(...v)) * 0.7, 4)]; };
+  const [cx, mx] = rango(0), [cy, my] = rango(1);
+  const u = Math.max((2 * mx) / w, (2 * my) / visible); // unidades por píxel
+  vista = { cx, cy: cy - (u * (h - visible)) / 2, x: (u * w) / 2, y: (u * h) / 2 };
 }
 
 function pintar() {
-  const w = (lienzo.width = lienzo.clientWidth), h = (lienzo.height = lienzo.clientHeight), g = lienzo.getContext("2d");
+  const w = lienzo.clientWidth, h = lienzo.clientHeight, dpr = window.devicePixelRatio || 1, g = lienzo.getContext("2d");
+  lienzo.width = w * dpr;
+  lienzo.height = h * dpr;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const X = (x) => ((x - vista.cx + vista.x) / (2 * vista.x)) * w;
   const Y = (y) => h / 2 - ((y - vista.cy) / vista.y) * (h / 2);
   const linea = (x1, y1, x2, y2, color) => { g.strokeStyle = color; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
@@ -52,13 +63,15 @@ lienzo.addEventListener("pointerup", () => (ancla = null));
 lienzo.addEventListener("pointercancel", () => (ancla = null));
 lienzo.addEventListener("pointermove", (e) => {
   if (!ancla) return;
+  manual = true;
   vista.cx -= ((e.clientX - ancla[0]) / lienzo.clientWidth) * 2 * vista.x;
   vista.cy += ((e.clientY - ancla[1]) / lienzo.clientHeight) * 2 * vista.y;
   ancla = [e.clientX, e.clientY];
   pintar();
 });
 function zoom(f) {
-  if (vista.x * f < 0.5 || vista.x * f > 60) return;
+  if (vista.x * f < 0.1 || vista.x * f > 20000) return;
+  manual = true;
   vista.x *= f; vista.y *= f; pintar();
 }
 lienzo.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 0.89); }, { passive: false });
@@ -66,4 +79,6 @@ lienzo.addEventListener("dblclick", () => { centrar(); pintar(); });
 document.getElementById("mas").addEventListener("click", () => zoom(0.8));
 document.getElementById("menos").addEventListener("click", () => zoom(1.25));
 document.getElementById("centro").addEventListener("click", () => { centrar(); pintar(); });
-new ResizeObserver(() => vista && pintar()).observe(lienzo);
+const ajustar = () => { if (!vista) return; if (!manual) centrar(); pintar(); };
+new ResizeObserver(ajustar).observe(lienzo);
+window.addEventListener("resize", ajustar);
