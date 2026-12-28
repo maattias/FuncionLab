@@ -15,6 +15,14 @@ async function iniciar() {
   }
 }
 
+// Compacta o amplía las tarjetas, animando la altura del formulario
+function ampliar(activo) {
+  const tarjeta = document.querySelector("main > section");
+  const antes = tarjeta.offsetHeight;
+  document.querySelector("main").classList.toggle("amplio", activo);
+  requestAnimationFrame(() => tarjeta.animate([{ height: `${antes}px` }, { height: `${tarjeta.offsetHeight}px` }], { duration: 600, easing: "ease" }));
+}
+
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const r = JSON.parse(analizar($("funcion").value, $("valor").value));
@@ -22,10 +30,10 @@ $("form").addEventListener("submit", (e) => {
   if (r.error) salida.textContent = r.error;
   else mostrarResultados(r.texto);
   dibujar(r.curva, r.marcas);
-  document.querySelector("main").classList.toggle("amplio", !r.error);
+  ampliar(!r.error);
 });
 $("form").addEventListener("reset", () => {
-  document.querySelector("main").classList.remove("amplio");
+  ampliar(false);
   $("salida").textContent = "Aquí verás dominio, recorrido, intersecciones y el paso a paso.";
   dibujar();
 });

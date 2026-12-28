@@ -35,3 +35,6 @@ main>section:last-of-type{display:flex;flex-direction:column}
 #salida p[data-n]{position:relative;padding-left:30px}#salida p[data-n]::before{content:attr(data-n);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#ffffff14;color:var(--c);font-size:11px;font-weight:700;display:grid;place-items:center}
 #salida p.destacado{padding:8px 12px;border-radius:10px;background:#ffffff0f;font-weight:600;font-family:Consolas,monospace}
 #salida p.destacado[data-n]{padding-left:36px}#salida p.destacado[data-n]::before{left:8px;top:8px}
+/* Sin resultados, el formulario solo ocupa lo necesario */
+main:not(.amplio)>section:first-of-type{align-self:start}
+main>section:first-of-type{overflow:hidden}
